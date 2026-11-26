@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10091f">
+<meta name="description" content="U-Mind — ҰБТ математикасын ойын арқылы үйрен">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>U-Mind — Think. Play. Learn.</title>
+<style>
+:root{color-scheme:dark;--bg:#10091f;--panel:#21143a;--panel2:#2d1b50;--purple:#a855f7;--lav:#d8b4fe;--muted:#c4b5d8;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#3b1769 0,transparent 35%),radial-gradient(ellipse at 0% 50%,#241044 0,transparent 35%),var(--bg);color:var(--white);font-family:Inter,system-ui,-apple-system,sans-serif;min-height:100vh}
+.app{max-width:520px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(86px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 22px}.brand{display:flex;align-items:center;gap:10px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#9333ea,#4c1d95);display:grid;place-items:center;font-size:25px;box-shadow:0 0 24px #9333ea66}.brand h1{font-size:24px;margin:0;letter-spacing:.4px}.tag{font-size:10px;letter-spacing:2px;color:var(--lav)}button{font:inherit;cursor:pointer;border:0;color:white}.ghost{background:#ffffff12;border:1px solid #ffffff20;border-radius:14px;padding:10px 12px}.hero{padding:5px 2px 16px}.hero h2{font-size:25px;margin:0 0 6px}.muted{color:var(--muted);font-size:14px;line-height:1.5}.card{background:linear-gradient(145deg,#32195a,#1d1235);border:1px solid #9b5de955;border-radius:22px;padding:18px;margin:13px 0;box-shadow:0 12px 35px #0003}.task{box-shadow:0 0 22px #9333ea30;border-color:#b66cff88}.eyebrow{color:#e9d5ff;font-size:12px;font-weight:700;letter-spacing:.5px}.equation{font-size:clamp(25px,7vw,34px);font-weight:750;margin:15px 0}.primary{background:linear-gradient(100deg,#9333ea,#c084fc);color:#180b2c;font-weight:800;border-radius:14px;padding:13px 17px;width:100%;box-shadow:0 6px 20px #9333ea44}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{background:#281744;border:1px solid #8152b655;border-radius:18px;padding:16px 13px;text-align:left;min-height:105px}.tile .emoji{font-size:27px;display:block;margin-bottom:8px}.tile b{display:block}.tile small{display:block;color:var(--muted);margin-top:4px}.progress{height:9px;border-radius:9px;background:#4b326c;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;width:8%;background:linear-gradient(90deg,#9333ea,#e9a8ff);border-radius:9px}.section-title{font-size:19px;margin:23px 2px 8px}.fact{display:flex;gap:12px;align-items:center}.fact strong{font-size:30px;color:#d8b4fe}.screen{display:none}.screen.active{display:block}.back{margin:4px 0 12px}.choices{display:grid;gap:9px;margin:16px 0}.choice{padding:14px;border-radius:13px;background:#382454;border:1px solid #75519c;text-align:left}.choice.selected{outline:2px solid #d8b4fe}.choice.correct{background:#17543f}.choice.wrong{background:#632b43}.note{background:#ffffff0d;padding:13px;border-radius:13px;color:#eee0ff;font-size:14px;line-height:1.5}.video-placeholder{height:230px;border-radius:18px;background:radial-gradient(circle at 50% 40%,#8745c8,#261341 65%);display:grid;place-items:center;font-size:58px;margin:12px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.rank{padding:14px;background:#2b1b45;border-radius:14px;margin:9px 0}.profile{text-align:center;padding:22px}.avatar{margin:auto;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#9333ea,#4c1d95);font-size:35px}.bottom{position:fixed;bottom:0;left:0;right:0;padding:10px max(12px,calc((100vw - 520px)/2)) calc(10px + env(safe-area-inset-bottom));background:#10091fee;backdrop-filter:blur(16px);border-top:1px solid #67458a66;display:grid;grid-template-columns:repeat(4,1fr);z-index:5}.nav{background:transparent;color:#bda9d8;padding:7px 2px;font-size:11px}.nav span{display:block;font-size:21px;margin-bottom:3px}.nav.active{color:#d8b4fe}.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">⚛</div><div><h1>U-Mind</h1><div class="tag">THINK · PLAY · LEARN</div></div></div><button class="ghost" aria-label="Хабарландыру">♧</button></header>
+<main>
+<section id="home" class="screen active">
+<div class="hero"><h2>Сәлем, болашақ студент! 👋</h2><div class="muted">Бүгін біліміңді тағы бір деңгейге көтер!</div></div>
+<div class="card task"><div class="row"><span class="eyebrow">🔥 КҮННІҢ ТАПСЫРМАСЫ</span><span class="muted">⏱ 30 сек</span></div><div class="equation">x² − 5x + 6 = 0</div><div class="muted" style="margin-bottom:15px">Теңдеудің түбірлерін тап!</div><button class="primary" onclick="show('game')">Ойынды бастау →</button></div>
+<div class="grid">
+<button class="tile" onclick="show('game')"><span class="emoji">🎮</span><b>Математика ойындары</b><small>Есеп шығар · ұпай жина</small></button>
+<button class="tile" onclick="show('videos')"><span class="emoji">🎬</span><b>Видео лента</b><small>Қысқа сабақтар</small></button>
+<button class="tile" onclick="show('rating')"><span class="emoji">🏆</span><b>Рейтинг</b><small>Үздіктер қатарына қосыл</small></button>
+<button class="tile" onclick="show('profile')"><span class="emoji">👤</span><b>Профиль</b><small>Жетістіктерің</small></button>
+</div>
+<h3 class="section-title">Сенің жетістігің</h3><div class="card"><div class="row"><b>⭐ 1-деңгей</b><b id="scoreHome">0 XP</b></div><div class="progress"><span id="progressBar"></span></div><div class="muted">Тапсырмаларды орындап, жаңа деңгейлерді аш!</div></div>
+<h3 class="section-title">💡 Қызықты факт</h3><div class="card fact"><strong>π</strong><div class="muted">π санының алғашқы цифрлары: 3.1415926535...</div></div>
+</section>
+<section id="game" class="screen"><button class="ghost back" onclick="show('home')">← Артқа</button><div class="eyebrow">🧠 ҰБТ ТРЕНАЖЕРІ · ТАПСЫРМА <span id="qnum">1</span>/2</div><div class="card"><h2 id="question">x² − 5x + 6 = 0 теңдеуінің түбірлерін тап.</h2><div id="choices" class="choices"></div><div id="feedback" class="note hidden"></div><button id="check" class="primary" disabled onclick="checkAnswer()">Жауапты тексеру</button><button id="next" class="primary hidden" style="margin-top:10px" onclick="nextQuestion()">Келесі тапсырма →</button></div></section>
+<section id="videos" class="screen"><button class="ghost back" onclick="show('home')">← Артқа</button><h2>Видео лента 🎬</h2><div class="card"><div class="video-placeholder">▶️</div><b>Квадрат теңдеуді 30 секундта шешу</b><p class="muted">Алгебра · ҰБТ</p><div class="note">Бұл — видео лентаның демонстрациялық орны. Кейін өз сабақ видеоларыңды осында енгізуге болады.</div></div><div class="card"><b>📐 Тригонометрияның 5 маңызды формуласы</b><p class="muted">Қысқа сабақ · Тригонометрия</p></div><div class="card"><b>🧩 Логикалық есепті жылдам шешу</b><p class="muted">Логика · ҰБТ</p></div></section>
+<section id="rating" class="screen"><button class="ghost back" onclick="show('home')">← Артқа</button><h2>🏆 Апталық рейтинг</h2><div class="rank row"><b>🥇 Айдана</b><b>2450 XP</b></div><div class="rank row"><b>🥈 Әли</b><b>2180 XP</b></div><div class="rank row"><b>🥉 Данияр</b><b>1940 XP</b></div><div class="rank row"><b>⭐ Сен</b><b id="scoreRank">0 XP</b></div><p class="muted">Бұл әзірге үлгі рейтинг. Нақты оқушылар рейтингі үшін ортақ сервер қажет болады.</p></section>
+<section id="profile" class="screen"><button class="ghost back" onclick="show('home')">← Артқа</button><div class="profile"><div class="avatar">👤</div><h2>Болашақ студент</h2><p class="muted">U-Mind оқушысы</p></div><div class="grid"><div class="card"><h2 id="scoreProfile">0</h2><div class="muted">Жиналған XP</div></div><div class="card"><h2>1</h2><div class="muted">Деңгей</div></div></div><div class="card"><b>Жетістіктер</b><p>🏅 Алғашқы қадам</p><p>🎯 ҰБТ мақсаты</p></div></section>
+</main>
+</div>
+<nav class="bottom">
+<button class="nav active" data-page="home" onclick="show('home')"><span>⌂</span>Басты бет</button>
+<button class="nav" data-page="game" onclick="show('game')"><span>🎮</span>Ойын</button>
+<button class="nav" data-page="rating" onclick="show('rating')"><span>🏆</span>Рейтинг</button>
+<button class="nav" data-page="profile" onclick="show('profile')"><span>♙</span>Профиль</button>
+</nav>
+<script>
+const qs=[
+{q:"x² − 5x + 6 = 0 теңдеуінің түбірлерін тап.",a:["1 және 6","2 және 3","−2 және −3","3 және 5"],c:1,e:"x² − 5x + 6 = (x − 2)(x − 3). Сондықтан түбірлері 2 және 3."},
+{q:"sin 30° мәнін тап.",a:["1","√3/2","1/2","0"],c:2,e:"sin 30° = 1/2."}
+];
+let qi=0,selected=-1,finished=false,score=Number(localStorage.getItem('umind-score')||0);
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='game')renderQuestion();updateScore();}
+function renderQuestion(){let q=qs[qi];selected=-1;finished=false;document.getElementById('qnum').textContent=qi+1;document.getElementById('question').textContent=q.q;document.getElementById('feedback').classList.add('hidden');document.getElementById('next').classList.add('hidden');let c=document.getElementById('choices');c.innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>{if(finished)return;selected=i;document.querySelectorAll('.choice').forEach((el,j)=>el.classList.toggle('selected',j===i));document.getElementById('check').disabled=false};c.appendChild(b)});document.getElementById('check').classList.remove('hidden');document.getElementById('check').disabled=true;}
+function checkAnswer(){if(selected<0||finished)return;finished=true;let q=qs[qi],correct=selected===q.c;let choices=[...document.querySelectorAll('.choice')];choices[q.c].classList.add('correct');if(!correct)choices[selected].classList.add('wrong');if(correct){score+=10;localStorage.setItem('umind-score',score)}let f=document.getElementById('feedback');f.textContent=(correct?'Дұрыс жауап! 🎉 ':'Дұрыс жауап: '+q.a[q.c]+'. ')+q.e;f.classList.remove('hidden');document.getElementById('check').classList.add('hidden');document.getElementById('next').classList.remove('hidden');updateScore();}
+function nextQuestion(){qi=(qi+1)%qs.length;renderQuestion();}
+function updateScore(){['scoreHome','scoreRank','scoreProfile'].forEach(id=>document.getElementById(id).textContent=score+' XP');document.getElementById('progressBar').style.width=Math.min(score,100)+'%';}
+updateScore();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
