@@ -17,12 +17,32 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
 .literacy-intro{background:linear-gradient(135deg,#392064,#21143a);border:1px solid #a855f755;border-radius:18px;padding:16px;margin:12px 0}
 .lit-topic{background:#2b1b45;border:1px solid #8152b655;border-radius:16px;padding:14px;text-align:left;color:#fff}
 .lit-topic small{display:block;color:var(--muted);margin-top:5px}
-.video-frame{width:100%;aspect-ratio:16/9;background:#130b22;border-radius:16px;overflow:hidden;margin:12px 0}
-.video-frame video,.video-frame iframe{width:100%;height:100%;border:0;display:block}
-.video-add{display:grid;gap:10px;margin-top:14px}
+.video-add{display:grid;gap:10px;margin-top:12px}
 .video-add input,.auth-box input{width:100%;padding:12px;border-radius:12px;border:1px solid #8152b6;background:#170e29;color:white}
 .auth-box{display:grid;gap:10px;margin-top:12px}
 .auth-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.feed-tabs{display:flex;gap:8px;margin:8px 0 12px}
+.feed-tab{flex:1;padding:9px;border-radius:12px;background:#24143f;border:1px solid #75519c66;font-size:13px;font-weight:600}
+.feed-tab.active{background:linear-gradient(100deg,#9333ea,#c084fc);color:#180b2c;border-color:transparent}
+.reels-wrap{height:calc(100vh - 235px);min-height:460px;max-height:660px;overflow-y:scroll;scroll-snap-type:y mandatory;border-radius:24px;border:1px solid #9b5de966;background:#0b0614;scrollbar-width:none}
+.reels-wrap::-webkit-scrollbar{display:none}
+.reel-item{position:relative;height:100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:radial-gradient(circle at 50% 30%,#3d1b72,#120922 75%)}
+.reel-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.reel-overlay{position:relative;z-index:2;padding:18px 72px 20px 18px;background:linear-gradient(to top,rgba(10,5,22,.95) 18%,rgba(10,5,22,.5) 65%,transparent);pointer-events:none}
+.reel-badge{display:inline-block;background:#9333ea55;border:1px solid #d8b4fe66;color:#f3e8ff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+.reel-author{font-size:12px;color:#d8b4fe;font-weight:700;margin-bottom:4px}
+.reel-title{font-size:18px;font-weight:800;margin:0 0 6px}
+.reel-desc{font-size:13px;color:#e2d4f5;margin:0;line-height:1.4}
+.reel-actions{position:absolute;right:12px;bottom:22px;z-index:3;display:flex;flex-direction:column;gap:12px;align-items:center}
+.reel-btn{width:46px;height:46px;border-radius:50%;background:rgba(24,12,46,.78);backdrop-filter:blur(8px);border:1px solid #ffffff28;display:grid;place-items:center;font-size:20px;transition:transform .15s}
+.reel-btn:active{transform:scale(.9)}
+.reel-btn.liked{background:#e11d4833;border-color:#fb7185}
+.reel-btn.saved{background:#a855f744;border-color:#d8b4fe}
+.reel-count{font-size:11px;color:#e9d5ff;margin-top:-8px;font-weight:600}
+.reel-board{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 72px 95px 24px;text-align:center}
+.reel-formula{font-size:24px;font-weight:800;color:#f3e8ff;background:#ffffff10;border:1px solid #d8b4fe44;padding:14px 18px;border-radius:18px;margin:12px 0}
+.reel-hint{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:3;background:rgba(16,9,31,.72);border:1px solid #ffffff20;padding:4px 12px;border-radius:999px;font-size:11px;color:#d8b4fe}
 </style>
 </head>
 <body>
@@ -35,7 +55,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
 <div class="grid">
 <button class="tile" onclick="show('game')"><span class="emoji">🎮</span><b>Математика ойындары</b><small>12 ҰБТ есебі · ұпай жина</small></button>
 <button class="tile" onclick="show('literacy')"><span class="emoji">🧠</span><b>Мат. сауаттылық</b><small>Өмірлік есептер · ҰБТ</small></button>
-<button class="tile" onclick="show('videos')"><span class="emoji">🎬</span><b>Видео лента</b><small>Қысқа сабақтар</small></button>
+<button class="tile" onclick="show('videos')"><span class="emoji">🎬</span><b>Видео лента</b><small>Тік қысқа сабақтар</small></button>
 <button class="tile" onclick="show('rating')"><span class="emoji">🏆</span><b>Рейтинг</b><small>Үздіктер қатарына қосыл</small></button>
 <button class="tile" onclick="show('profile')"><span class="emoji">👤</span><b>Профиль</b><small>Жетістіктерің</small></button>
 </div>
@@ -63,11 +83,31 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
 <div class="grid" style="margin:12px 0"><button class="lit-topic" onclick="startLiteracy('percent')">💸 Пайыз<small>Жеңілдік, өсім</small></button><button class="lit-topic" onclick="startLiteracy('motion')">🚗 Қозғалыс<small>Жылдамдық, уақыт</small></button><button class="lit-topic" onclick="startLiteracy('data')">📊 Деректер<small>Орташа мән, диаграмма</small></button><button class="lit-topic" onclick="startLiteracy('logic')">🧩 Логика<small>Заңдылық, ықтималдық</small></button></div>
 <div class="card"><div class="row"><span class="eyebrow">ТАПСЫРМА</span><span id="litProgress" class="muted">Барлығы 8</span></div><h3 id="litQuestion">Тақырыпты таңда немесе тапсырманы баста.</h3><div id="litChoices" class="choices"></div><div id="litFeedback" class="note hidden"></div><button id="litCheck" class="primary" disabled onclick="checkLiteracy()">Жауапты тексеру</button><button id="litNext" class="primary hidden" style="margin-top:10px" onclick="nextLiteracy()">Келесі есеп →</button></div></section>
 
-<section id="videos" class="screen"><button class="ghost back" onclick="show('home')">← Артқа</button><h2>Видео сабақтар 🎬</h2>
-<div class="card"><div class="eyebrow">U-MIND VIDEO</div><h3>Сабақ видеосын қосу</h3><p class="muted">Өз видеоңды құрылғыдан таңдап көр немесе видео сілтемесін енгіз. YouTube сілтемесі де қабылданады.</p>
-<div class="video-add"><input id="videoTitle" placeholder="Видео атауы (мысалы: Пайыз есептері)"><input id="videoUrl" placeholder="YouTube немесе MP4 видео сілтемесі"><button class="primary" onclick="addVideoUrl()">Сілтемені қосу</button><label class="ghost" style="display:block;text-align:center">📁 Құрылғыдан видео таңдау<input id="videoFile" type="file" accept="video/*" style="display:none" onchange="addVideoFile(event)"></label></div></div>
-<div id="videoList"><div class="card video-card"><b>📘 Видео сабақты осы жерге қосамыз</b><p class="muted">Қазір демонстрациялық бос орын. Сілтеме немесе видео файл қосқанда ойнатқыш пайда болады.</p></div></div>
-<div class="note">Ескерту: құрылғыдан таңдалған видео тек осы ашылған сессияда ойнатылады. Барлық оқушыға тұрақты көрсетілуі үшін MP4 видеоны интернетке жүктеп, сілтемесін осында енгізу керек немесе жобаның файлдарына қосу қажет.</div>
+<section id="videos" class="screen">
+  <div class="row" style="margin-bottom:8px">
+    <button class="ghost back" style="margin:0" onclick="show('home')">← Артқа</button>
+    <button class="ghost" onclick="handlePublishBtnClick()" id="toggleAddBtn">＋ Видео жариялау</button>
+  </div>
+
+  <div id="addVideoPanel" class="card hidden" style="margin-top:0">
+    <div class="eyebrow">ЖАҢА БЕЙНЕСАБАҚ ЖАРИЯЛАУ</div>
+    <p class="muted" style="margin:6px 0 0">YouTube / Shorts немесе MP4 сілтемесін енгізіп, ортақ лентаға жариялаңыз.</p>
+    <div class="video-add">
+      <input id="videoTag" placeholder="Тег (мысалы: ⚡ Логарифм тәсілі)">
+      <input id="videoTitle" placeholder="Тақырыбы (мысалы: Логарифмді 20 сек шығару)">
+      <input id="videoDesc" placeholder="Қысқа түсіндірме">
+      <input id="videoUrl" placeholder="YouTube / Shorts немесе MP4 сілтемесі">
+      <div id="publishStatus" class="note hidden"></div>
+      <button class="primary" id="publishSubmitBtn" onclick="publishVideo()">Лентаға жариялау</button>
+    </div>
+  </div>
+
+  <div class="feed-tabs">
+    <button class="feed-tab active" id="tabAll" onclick="setFeedFilter('all')">🎬 Барлық сабақтар</button>
+    <button class="feed-tab" id="tabSaved" onclick="setFeedFilter('saved')">🔖 Сақталғандар (<span id="savedCount">0</span>)</button>
+  </div>
+
+  <div id="reelsContainer" class="reels-wrap"></div>
 </section>
 
 <section id="rating" class="screen"><button class="ghost back" onclick="show('home')">← Артқа</button><h2>🏆 Апталық рейтинг</h2><div class="rank row"><b>🥇 Айдана</b><b>2450 XP</b></div><div class="rank row"><b>🥈 Әли</b><b>2180 XP</b></div><div class="rank row"><b>🥉 Данияр</b><b>1940 XP</b></div><div class="rank row"><b id="rankUserLabel">⭐ Сен</b><b id="scoreRank">0 XP</b></div><p class="muted">Тіркелген оқушылардың ұпайы аккаунтында сақталады.</p></section>
@@ -83,7 +123,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
 <div id="authGuestCard" class="card">
   <div class="eyebrow">АККАУНТ</div>
   <h3>Тіркелу немесе кіру</h3>
-  <p class="muted">Жинаған XP ұпайларыңды сақтау үшін email мен құпиясөз енгіз (кемі 6 таңба).</p>
+  <p class="muted">Жинаған XP ұпайларыңды сақтау және видео жариялау үшін email мен құпиясөз енгіз (кемі 6 таңба).</p>
   <div class="auth-box">
     <input id="authEmail" type="email" placeholder="Email (мысалы: student@mail.kz)">
     <input id="authPass" type="password" placeholder="Құпиясөз (кемі 6 таңба)">
@@ -118,7 +158,7 @@ header{display:flex;align-items:center;justify-content:space-between;padding:18p
 <button class="nav active" data-page="home" onclick="show('home')"><span>⌂</span>Басты бет</button>
 <button class="nav" data-page="game" onclick="show('game')"><span>🎮</span>Ойын</button>
 <button class="nav" data-page="literacy" onclick="show('literacy')"><span>🧠</span>Сауат</button>
-<button class="nav" data-page="rating" onclick="show('rating')"><span>🏆</span>Рейтинг</button>
+<button class="nav" data-page="videos" onclick="show('videos')"><span>🎬</span>Видео</button>
 <button class="nav" data-page="profile" onclick="show('profile')"><span>♙</span>Профиль</button>
 </nav>
 
@@ -144,7 +184,14 @@ const qs=[
 ];
 
 let qi=0,selected=-1,finished=false,score=Number(localStorage.getItem('umind-score')||0);
-function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='game')renderQuestion();if(id==='literacy')renderLiteracy();updateScore();}
+function show(id){
+  document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));
+  document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
+  if(id==='game')renderQuestion();
+  if(id==='literacy')renderLiteracy();
+  if(id==='videos')loadAndRenderReels();
+  updateScore();
+}
 
 function renderQuestion(){
   let q=qs[qi];
@@ -223,8 +270,273 @@ function startLiteracy(topic){litSet=topic==='all'?[...literacyQs]:literacyQs.fi
 function renderLiteracy(){if(!litSet.length)litSet=[...literacyQs];let q=litSet[litIndex%litSet.length];litSelected=-1;litDone=false;document.getElementById('litScore').textContent=litEarned+' XP';document.getElementById('litProgress').textContent=(litIndex+1)+' / '+litSet.length;document.getElementById('litQuestion').textContent=q.q;document.getElementById('litFeedback').classList.add('hidden');document.getElementById('litNext').classList.add('hidden');document.getElementById('litCheck').classList.remove('hidden');document.getElementById('litCheck').disabled=true;let box=document.getElementById('litChoices');box.innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>{if(litDone)return;litSelected=i;[...box.children].forEach((el,j)=>el.classList.toggle('selected',j===i));document.getElementById('litCheck').disabled=false};box.appendChild(b)});}
 function checkLiteracy(){if(litSelected<0||litDone)return;litDone=true;let q=litSet[litIndex%litSet.length],correct=litSelected===q.c,els=[...document.querySelectorAll('#litChoices .choice')];els[q.c].classList.add('correct');if(!correct)els[litSelected].classList.add('wrong');if(correct){litEarned+=15;localStorage.setItem('umind-lit-score',litEarned);saveScore(score+15);}let f=document.getElementById('litFeedback');f.textContent=(correct?'Дұрыс! +15 XP 🎉 ':'Дұрыс жауап: '+q.a[q.c]+'. ')+q.e;f.classList.remove('hidden');document.getElementById('litCheck').classList.add('hidden');document.getElementById('litNext').classList.remove('hidden');document.getElementById('litScore').textContent=litEarned+' XP';}
 function nextLiteracy(){litIndex=(litIndex+1)%litSet.length;renderLiteracy();}
-function addVideoUrl(){let url=document.getElementById('videoUrl').value.trim(),title=document.getElementById('videoTitle').value.trim()||'Видео сабақ';if(!url){alert('Видео сілтемесін енгіз.');return;}let embed=url;if(url.includes('youtube.com/watch?v=')){embed='https://www.youtube.com/embed/'+url.split('v=')[1].split('&')[0];}else if(url.includes('youtu.be/')){embed='https://www.youtube.com/embed/'+url.split('youtu.be/')[1].split('?')[0];}let isYT=embed.includes('youtube.com/embed/');let card=document.createElement('div');card.className='card video-card';let h=document.createElement('b');h.textContent='🎬 '+title;let frame=document.createElement('div');frame.className='video-frame';if(isYT){let iframe=document.createElement('iframe');iframe.src=embed;iframe.title=title;iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';iframe.allowFullscreen=true;frame.appendChild(iframe);}else{let v=document.createElement('video');v.controls=true;v.src=url;frame.appendChild(v);}card.append(h,frame);document.getElementById('videoList').prepend(card);document.getElementById('videoUrl').value='';document.getElementById('videoTitle').value='';}
-function addVideoFile(event){let file=event.target.files&&event.target.files[0];if(!file)return;let url=URL.createObjectURL(file),card=document.createElement('div');card.className='card video-card';let h=document.createElement('b');h.textContent='🎬 '+file.name;let frame=document.createElement('div');frame.className='video-frame';let v=document.createElement('video');v.controls=true;v.src=url;frame.appendChild(v);card.append(h,frame);document.getElementById('videoList').prepend(card);event.target.value='';}
+
+/* --- ТІК БЕЙНЕЛЕНТА ЖӘНЕ ҚОЛДАНУШЫ ЖАРИЯЛАУЫ --- */
+const defaultReels = [
+  {
+    id: 'r1',
+    author: 'U-Mind Студия',
+    tag: '⚡ 30 СЕК ЛАЙФХАК',
+    title: 'Виет теоремасымен лезде шешу',
+    desc: 'Дискриминант есептемей-ақ квадрат теңдеудің түбірлерін 5 секундта табу әдісі.',
+    formula: 'x² − 7x + 12 = 0 ⇒ x₁=3, x₂=4',
+    likes: 124
+  },
+  {
+    id: 'r2',
+    author: 'U-Mind Студия',
+    tag: '📐 ҰБТ ГЕОМЕТРИЯ',
+    title: 'Пифагор үштіктерін жаттап ал!',
+    desc: 'Есеп шығарғанда уақыт үнемдеу үшін (3, 4, 5), (6, 8, 10), (5, 12, 13) үштіктерін қолдан.',
+    formula: 'a² + b² = c²  |  5² + 12² = 13²',
+    likes: 98
+  },
+  {
+    id: 'r3',
+    author: 'U-Mind Студия',
+    tag: '💸 МАТ. САУАТТЫЛЫҚ',
+    title: 'Пайызды ойша есептеу тәсілі',
+    desc: 'Кез келген санның 15%-ын табу үшін алдымен 10%-ын, сосын оның жартысын қос.',
+    formula: '8000 × 15% = 800 + 400 = 1200',
+    likes: 156
+  }
+];
+
+let communityReels = [];
+let likedIds = JSON.parse(localStorage.getItem('umind-liked-reels') || '[]');
+let savedIds = JSON.parse(localStorage.getItem('umind-saved-reels') || '[]');
+let feedFilter = 'all';
+
+function handlePublishBtnClick(){
+  if(!currentUser){
+    show('profile');
+    showAuthMsg('Видео жариялау үшін алдымен аккаунтқа кіріңіз немесе тіркеліңіз.');
+    return;
+  }
+  document.getElementById('addVideoPanel').classList.toggle('hidden');
+}
+
+function showPublishMsg(text){
+  const el = document.getElementById('publishStatus');
+  el.textContent = text;
+  el.classList.remove('hidden');
+}
+
+function parseMediaLink(rawUrl){
+  const url = rawUrl.trim();
+  if(!url) return null;
+  if(url.includes('youtube.com/watch?v=')){
+    const id = url.split('v=')[1].split('&')[0];
+    return { type: 'youtube', src: 'https://www.youtube.com/embed/' + id };
+  }
+  if(url.includes('youtu.be/')){
+    const id = url.split('youtu.be/')[1].split('?')[0];
+    return { type: 'youtube', src: 'https://www.youtube.com/embed/' + id };
+  }
+  if(url.includes('youtube.com/shorts/')){
+    const id = url.split('shorts/')[1].split('?')[0];
+    return { type: 'youtube', src: 'https://www.youtube.com/embed/' + id };
+  }
+  return { type: 'video', src: url };
+}
+
+async function publishVideo(){
+  if(!currentUser){
+    show('profile');
+    return;
+  }
+  const title = document.getElementById('videoTitle').value.trim();
+  const desc = document.getElementById('videoDesc').value.trim();
+  const tag = document.getElementById('videoTag').value.trim() || '🎬 ОҚУШЫ САБАҒЫ';
+  const rawUrl = document.getElementById('videoUrl').value.trim();
+
+  if(!title || !rawUrl){
+    showPublishMsg('Тақырыбын және YouTube / MP4 сілтемесін толтырыңыз.');
+    return;
+  }
+
+  const parsed = parseMediaLink(rawUrl);
+  const btn = document.getElementById('publishSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Жариялануда...';
+
+  const { error } = await sb.from('reels').insert({
+    user_id: currentUser.id,
+    author_email: currentUser.email,
+    tag,
+    title,
+    description: desc,
+    media_type: parsed.type,
+    media_url: parsed.src
+  });
+
+  btn.disabled = false;
+  btn.textContent = 'Лентаға жариялау';
+
+  if(error){
+    showPublishMsg('Сақтау қатесі: ' + error.message);
+    return;
+  }
+
+  document.getElementById('videoTitle').value = '';
+  document.getElementById('videoDesc').value = '';
+  document.getElementById('videoTag').value = '';
+  document.getElementById('videoUrl').value = '';
+  document.getElementById('publishStatus').classList.add('hidden');
+  document.getElementById('addVideoPanel').classList.add('hidden');
+  setFeedFilter('all');
+  await loadAndRenderReels();
+}
+
+async function deleteReel(reelId){
+  if(!currentUser) return;
+  const { error } = await sb.from('reels').delete().eq('id', reelId).eq('user_id', currentUser.id);
+  if(!error){
+    await loadAndRenderReels();
+  }
+}
+
+async function loadAndRenderReels(){
+  try {
+    const { data, error } = await sb
+      .from('reels')
+      .select('id, user_id, author_email, tag, title, description, media_type, media_url, created_at')
+      .order('created_at', { ascending: false })
+      .limit(30);
+
+    if(!error && Array.isArray(data)){
+      communityReels = data.map(row => ({
+        id: row.id,
+        userId: row.user_id,
+        author: '@' + (row.author_email || 'user').split('@')[0],
+        tag: row.tag || '🎬 ОҚУШЫ САБАҒЫ',
+        title: row.title,
+        desc: row.description || '',
+        type: row.media_type,
+        src: row.media_url,
+        likes: 1
+      }));
+    }
+  } catch(_e){}
+  renderReels();
+}
+
+function setFeedFilter(mode){
+  feedFilter = mode;
+  document.getElementById('tabAll').classList.toggle('active', mode === 'all');
+  document.getElementById('tabSaved').classList.toggle('active', mode === 'saved');
+  renderReels();
+}
+
+function toggleLike(id){
+  if(likedIds.includes(id)){
+    likedIds = likedIds.filter(x => x !== id);
+  } else {
+    likedIds.push(id);
+  }
+  localStorage.setItem('umind-liked-reels', JSON.stringify(likedIds));
+  renderReels(true);
+}
+
+function toggleSaveReel(id){
+  if(savedIds.includes(id)){
+    savedIds = savedIds.filter(x => x !== id);
+  } else {
+    savedIds.push(id);
+  }
+  localStorage.setItem('umind-saved-reels', JSON.stringify(savedIds));
+  renderReels(true);
+}
+
+function scrollToReel(index){
+  const wrap = document.getElementById('reelsContainer');
+  const items = wrap.querySelectorAll('.reel-item');
+  if(items[index]){
+    items[index].scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function renderReels(preserveScroll = false){
+  const wrap = document.getElementById('reelsContainer');
+  const prevScroll = wrap.scrollTop;
+  document.getElementById('savedCount').textContent = savedIds.length;
+
+  let list = [...communityReels, ...defaultReels];
+  if(feedFilter === 'saved'){
+    list = list.filter(r => savedIds.includes(r.id));
+  }
+
+  wrap.innerHTML = '';
+  if(!list.length){
+    wrap.innerHTML = '<div class="reel-item" style="justify-content:center;align-items:center;padding:24px;text-align:center"><div><div style="font-size:42px;margin-bottom:10px">🔖</div><b>Сақталған бейнесабақтар жоқ</b><p class="muted">Ұнаған сабақтың оң жағындағы 🔖 белгісін басып сақтап қойыңыз.</p></div></div>';
+    return;
+  }
+
+  list.forEach((item, idx) => {
+    const isLiked = likedIds.includes(item.id);
+    const isSaved = savedIds.includes(item.id);
+    const totalLikes = (item.likes || 1) + (isLiked ? 1 : 0);
+    const isOwner = currentUser && item.userId && currentUser.id === item.userId;
+
+    const slide = document.createElement('div');
+    slide.className = 'reel-item';
+
+    if(item.type === 'youtube'){
+      const iframe = document.createElement('iframe');
+      iframe.className = 'reel-media';
+      iframe.src = item.src;
+      iframe.title = item.title;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      slide.appendChild(iframe);
+    } else if(item.type === 'video'){
+      const v = document.createElement('video');
+      v.className = 'reel-media';
+      v.src = item.src;
+      v.controls = true;
+      v.playsInline = true;
+      v.addEventListener('ended', () => {
+        if(idx + 1 < list.length){
+          scrollToReel(idx + 1);
+        }
+      });
+      slide.appendChild(v);
+    } else {
+      const board = document.createElement('div');
+      board.className = 'reel-board';
+      board.innerHTML = `<div style="font-size:44px">🎓</div><div class="reel-formula">${item.formula}</div><div class="muted">Жоғары сырғытып келесі сабаққа өтіңіз ↑</div>`;
+      slide.appendChild(board);
+    }
+
+    const hint = document.createElement('div');
+    hint.className = 'reel-hint';
+    hint.textContent = `${idx + 1} / ${list.length} · ↕ Сырғытыңыз`;
+    slide.appendChild(hint);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'reel-overlay';
+    overlay.innerHTML = `<span class="reel-badge">${item.tag || '🎬 ҚЫСҚА САБАҚ'}</span><div class="reel-author">${item.author || 'U-Mind'}</div><h3 class="reel-title">${item.title}</h3><p class="reel-desc">${item.desc || ''}</p>`;
+    slide.appendChild(overlay);
+
+    const actions = document.createElement('div');
+    actions.className = 'reel-actions';
+    actions.innerHTML = `
+      <button class="reel-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${item.id}')" title="Лайк">${isLiked ? '❤️' : '🤍'}</button>
+      <span class="reel-count">${totalLikes}</span>
+      <button class="reel-btn ${isSaved ? 'saved' : ''}" onclick="toggleSaveReel('${item.id}')" title="Сақтау">${isSaved ? '🔖' : '📑'}</button>
+      <span class="reel-count">${isSaved ? 'Сақталды' : 'Сақтау'}</span>
+      <button class="reel-btn" onclick="scrollToReel(${(idx + 1) % list.length})" title="Келесі">⬇️</button>
+      ${isOwner ? `<button class="reel-btn" onclick="deleteReel('${item.id}')" title="Өшіру">🗑️</button>` : ''}
+    `;
+    slide.appendChild(actions);
+
+    wrap.appendChild(slide);
+  });
+
+  if(preserveScroll){
+    wrap.scrollTop = prevScroll;
+  }
+}
 
 function showAuthMsg(text){
   const el = document.getElementById('authMsg');
@@ -258,7 +570,9 @@ function applyUserUI(user){
     document.getElementById('rankUserLabel').textContent = '⭐ Сен';
     document.getElementById('authGuestCard').classList.remove('hidden');
     document.getElementById('authUserCard').classList.add('hidden');
+    document.getElementById('addVideoPanel').classList.add('hidden');
   }
+  renderReels(true);
 }
 
 async function signUpUser(){
@@ -302,6 +616,7 @@ sb.auth.getSession().then(({ data }) => applyUserUI(data.session?.user || null))
 sb.auth.onAuthStateChange((_event, session) => applyUserUI(session?.user || null));
 
 updateScore();
+loadAndRenderReels();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
